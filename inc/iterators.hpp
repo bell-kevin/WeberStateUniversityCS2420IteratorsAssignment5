@@ -117,13 +117,13 @@ public:
   //public members of the DoublyLinkedList class
   DoublyLinkedList() {}
   ~DoublyLinkedList();
+  void assignmentReverse(Iterator<T> begin, Iterator<T> end);
 
   void pushFront(const T&);
   void pushBack(const T&);
   // TODO: Implement a begin() and end() method.  They each return an Iterator<T> object
   Iterator<T> begin();
   Iterator<T> end();
-  void assignmentReverse(Iterator<T> begin, Iterator<T> end);
 
 protected:
 
@@ -210,6 +210,13 @@ Iterator<T> DoublyLinkedList<T>::end() {
  // Also, this comes in handy : iter_swap(begin, end);  //Swaps the values pointed at by two iterators.  
 template <typename T>
 void assignmentReverse(T begin, T end) {
-// Use STL reverse algorithm to reverse the elements
-  std::reverse(begin, end);
+  --end;
+  while (begin != end) {
+    iter_swap(begin, end);
+    ++begin;
+    if (begin == end) {
+      break;
+    }
+    --end;
+  }
 }
