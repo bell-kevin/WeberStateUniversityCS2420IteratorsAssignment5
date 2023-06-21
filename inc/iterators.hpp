@@ -210,15 +210,6 @@ Iterator<T> DoublyLinkedList<T>::end() {
  // Also, this comes in handy : iter_swap(begin, end);  //Swaps the values pointed at by two iterators.  
 template <typename T>
 void assignmentReverse(T begin, T end) {
-if (begin == end || std::next(begin) == end) {
-    return; // Nothing to reverse
-  }
-  
-  end = std::prev(end); // Adjust end iterator to point to the last element
-
-  while (begin != end && std::next(begin) != end) {
-    std::iter_swap(begin, end); // Swap the elements pointed to by iterators
-    ++begin;
-  --end;  // Get the container off its past-the-end state so its "pointing" at the last value in the container.  
-}
+// Use STL reverse algorithm to reverse the elements
+  std::reverse(begin, end);
 }
